@@ -79,6 +79,7 @@ def html_to_pdf(html: str | Path, pdf: str | Path, env=None, runner=subprocess.r
         return PdfResult("skipped", f"no converter found (looked for {looked})")
     name, executable = converter
     try:
+        pdf.unlink(missing_ok=True)
         done = runner(command_for(name, executable, html, pdf), capture_output=True, text=True, timeout=180)
     except (OSError, subprocess.TimeoutExpired) as error:
         return PdfResult("failed", f"{name} could not run: {error}")
